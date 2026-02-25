@@ -1,0 +1,166 @@
+============================================================
+CAHIER DES CHARGES — Jeu de rythme contrôlé par les mains
+============================================================
+
+1. OBJECTIF DU PROJET
+Développer un jeu de rythme dans lequel le joueur réalise des gestes de la main
+en synchronisation avec la musique. Les gestes sont détectés via webcam et
+déclenchent des actions dans le jeu. Le système doit être précis, réactif et
+fonctionner en temps réel.
+
+------------------------------------------------------------
+2. FONCTIONNALITÉS PRINCIPALES
+------------------------------------------------------------
+
+2.1. Gameplay
+- Des notes arrivent à l’écran en rythme avec la musique.
+- Le joueur doit effectuer le bon geste au bon moment.
+- Score basé sur la précision temporelle.
+- Combo, multiplicateur, feedback visuel.
+- Plusieurs musiques et niveaux de difficulté.
+
+2.2. Gestes reconnus
+Gestes statiques :
+- Main ouverte
+- Poing fermé
+- Index levé
+- Deux doigts levés
+- Pincer
+
+Gestes dynamiques :
+- Mouvement vers le haut
+- Mouvement vers le bas
+- Mouvement latéral
+- Mouvement circulaire
+- Mouvement rapide (flick)
+
+2.3. Modes de jeu
+- Mode classique : gestes simples synchronisés.
+- Mode avancé : séquences de gestes.
+- Mode endurance : rythme accéléré.
+
+------------------------------------------------------------
+3. PIPELINE TECHNIQUE
+------------------------------------------------------------
+
+3.1. Acquisition vidéo
+- Webcam 720p ou 1080p.
+- 30 FPS minimum.
+
+3.2. Détection des mains
+- MediaPipe Hands (21 landmarks par main).
+- Détection d’une ou deux mains selon le mode.
+- Identification automatique main droite / main gauche.
+
+3.3. Extraction de features
+- Position (x, y) de la main.
+- Vitesse et direction du mouvement.
+- Accélération.
+- Ouverture/fermeture de la main.
+- Orientation du poignet.
+
+3.4. Reconnaissance de gestes
+- Classification des gestes statiques via règles ou modèle léger.
+- Détection des gestes dynamiques via analyse temporelle.
+- Fenêtre temporelle glissante pour détecter les mouvements rapides.
+- Synchronisation avec la timeline musicale.
+
+3.5. Moteur de rythme
+- Lecture audio.
+- Timeline synchronisée (BPM, temps forts).
+- Génération des notes en fonction du BPM.
+- Gestion du timing (Perfect / Good / Miss).
+
+3.6. Moteur de jeu
+- Affichage des notes.
+- Feedback visuel (particules, éclairs, halos).
+- Score, combo, multiplicateur.
+- Effets sonores.
+
+------------------------------------------------------------
+4. INTERFACE UTILISATEUR (UI/UX)
+------------------------------------------------------------
+
+4.1. Éléments UI
+- Timeline musicale.
+- Notes arrivant vers une zone cible.
+- Indicateur du geste attendu.
+- Score, combo, multiplicateur.
+- Barre de progression de la musique.
+
+4.2. Feedback visuel
+- Effet lumineux lors d’un geste réussi.
+- Couleurs différentes selon la précision.
+- Animation de la zone cible.
+- Indicateur discret de tracking des mains.
+
+------------------------------------------------------------
+5. CONTRAINTES TECHNIQUES
+------------------------------------------------------------
+
+5.1. Performance
+- Latence < 60 ms (plus strict que les autres projets).
+- 30 FPS minimum.
+- Synchronisation parfaite avec la musique.
+
+5.2. Robustesse
+- Détection stable même avec mouvements rapides.
+- Gestion des pertes de tracking.
+- Calibration initiale de la main.
+
+5.3. Extensibilité
+- Architecture modulaire :
+  - hand_tracking
+  - gesture_recognition
+  - rhythm_engine
+  - game_engine
+  - ui_manager
+
+------------------------------------------------------------
+6. TECHNOLOGIES RECOMMANDÉES
+------------------------------------------------------------
+
+Option Python :
+- MediaPipe
+- OpenCV
+- Pygame
+- NumPy
+
+Option Unity :
+- Unity 2D
+- Plugin MediaPipe Unity
+- C#
+
+Option Godot :
+- Godot Engine 4
+- MediaPipe via Python bridge ou plugin
+
+------------------------------------------------------------
+7. PLAN DE DÉVELOPPEMENT
+------------------------------------------------------------
+
+Sprint 1 — Tracking + détection des gestes simples
+Sprint 2 — Détection des mouvements dynamiques
+Sprint 3 — Moteur de rythme + synchronisation BPM
+Sprint 4 — Affichage des notes + scoring
+Sprint 5 — UI + feedback visuel
+Sprint 6 — Optimisation + équilibrage
+
+------------------------------------------------------------
+8. LIVRABLES
+------------------------------------------------------------
+- Code source documenté.
+- Jeu jouable avec plusieurs musiques.
+- Vidéo de démonstration.
+- Rapport technique (optionnel).
+- Interface claire et dynamique.
+
+------------------------------------------------------------
+9. CRITÈRES DE RÉUSSITE
+------------------------------------------------------------
+- Gestes reconnus avec précision temporelle.
+- Synchronisation parfaite avec la musique.
+- Gameplay fun, fluide et réactif.
+- Interface lisible et dynamique.
+- Fonctionnement en temps réel.
+============================================================
